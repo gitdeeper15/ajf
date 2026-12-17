@@ -9,7 +9,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23907823-1B4F72?logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.23907823)
 [![PyPI](https://img.shields.io/badge/PyPI-agent--judge--framework-3775A9?logo=pypi&logoColor=white)](https://pypi.org/project/agent-judge-framework/)
 [![Figshare](https://img.shields.io/badge/Figshare-10.6084%2Fm9.figshare.34884414-FC4B00?logo=figshare&logoColor=white)](https://doi.org/10.6084/m9.figshare.34884414)
-[![Website](https://img.shields.io/badge/website-ajf--core.netlify.app-00C7B7?logo=netlify&logoColor=white)](https://ajf-core.netlify.app)
+[![Website](https://img.shields.io/badge/website-gitdeeper15.github.io%2Fajf-00C7B7)](https://gitdeeper15.github.io/ajf/)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--8903--0029-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0003-8903-0029)
 [![Domain](https://img.shields.io/badge/domain-Computer%20Science%20%2F%20AI-2e8b57)]()
 [![Python](https://img.shields.io/badge/analysis-Python-3776ab?logo=python&logoColor=white)](https://python.org)
@@ -326,7 +326,8 @@ See [`PUBLICATION/Agent_Judge_Framework.pdf`](PUBLICATION/Agent_Judge_Framework.
 | **Figshare** | [doi.org/10.6084/m9.figshare.34884414](https://doi.org/10.6084/m9.figshare.34884414) | Secondary citable archive |
 | **OSF Preregistration** | [osf.io/ktzwg](https://osf.io/ktzwg) | Pre-registered study protocol |
 | **Internet Archive** | [archive.org/details/osf-registrations-ypa5k-v1](https://archive.org/details/osf-registrations-ypa5k-v1) | Permanent archival copy of OSF registration |
-| **Website** | [ajf-core.netlify.app](https://ajf-core.netlify.app) | Live documentation and dashboard |
+| **Website (primary)** | [gitdeeper15.github.io/ajf](https://gitdeeper15.github.io/ajf/) | GitHub Pages (primary) |
+| **Website (backup)** | [ajf-core.netlify.app](https://ajf-core.netlify.app/) | Netlify (backup) |
 | **ORCID** | [orcid.org/0009-0003-8903-0029](https://orcid.org/0009-0003-8903-0029) | Researcher identity |
 
 ---
@@ -483,7 +484,8 @@ Bitbucket https://bitbucket.org/gitdeeper15/ajf
 PyPI https://pypi.org/project/agent-judge-framework/
 Zenodo https://doi.org/10.5281/zenodo.23907823
 Figshare https://doi.org/10.6084/m9.figshare.34884414
-Website https://ajf-core.netlify.app
+Website (primary) https://gitdeeper15.github.io/ajf/
+Website (backup)  https://ajf-core.netlify.app/
 
 ---
 
