@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — AJF</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .dashboard-section { padding: 2.5rem 2rem; max-width: 1200px; margin: 0 auto; }
+  .data-panel { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1.8rem; margin-bottom: 1.5rem; }
+  .data-panel h3 { font-family: 'Syne', sans-serif; font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--violet2); }
+  .data-panel .desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.2rem; }
+  .meta-row { display: flex; justify-content: space-between; padding: 0.55rem 0; border-bottom: 1px solid var(--border); font-size: 0.83rem; gap: 1rem; }
+  .meta-row:last-child { border-bottom: none; }
+  .meta-key { font-family: 'DM Mono', monospace; color: var(--muted); flex-shrink: 0; }
+  .meta-val { font-family: 'DM Mono', monospace; color: var(--text); text-align: right; word-break: break-word; }
+  .stat-block { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-top: 1rem; }
+  .stat-item { background: rgba(16,26,22,0.5); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
+  .stat-item-label { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.4rem; }
+  .stat-item-value { font-family: 'Syne', sans-serif; font-size: 1.45rem; font-weight: 700; background: linear-gradient(135deg, var(--blue2), var(--violet2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .stat-item-sub { font-size: 0.7rem; color: var(--muted); margin-top: 0.3rem; }
+  .status-big { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.3); border-radius: 8px; margin-top: 0.8rem; }
+  .status-big .icon { font-size: 1.8rem; flex-shrink: 0; }
+  .status-big .text { font-family: 'DM Mono', monospace; font-size: 0.83rem; line-height: 1.7; }
+  .status-big .text strong { color: var(--violet2); font-weight: 600; }
+  .table-wrap { overflow-x: auto; margin-top: 1rem; }
+  .bar-chart { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 1rem; }
+  .bar-row { display: grid; grid-template-columns: 200px 1fr 80px; gap: 1rem; align-items: center; font-family: 'DM Mono', monospace; font-size: 0.78rem; }
+  .bar-label { color: var(--muted); }
+  .bar-track { height: 20px; background: rgba(16,185,129,0.08); border-radius: 4px; overflow: hidden; display: flex; }
+  .bar-segment { height: 100%; transition: width 0.3s; background: var(--teal2); }
+  .bar-value { text-align: right; color: var(--text); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">AJF</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+    <li><a href="reports.html">Reports</a></li>
+    <li><a href="documentation.html">Documentation</a></li>
+  </ul>
+  <a href="https://pypi.org/project/agent-judge-framework/" class="nav-cta">pip install agent-judge-framework</a>
+</nav>
+
+<main>
+<section class="dashboard-section">
+  <div class="section-label">Evaluation Dashboard</div>
+  <h1 class="section-title">AJF — Evaluation Status</h1>
+  <p class="section-desc">
+    Live view of the evaluation: agent configurations, judge models, bias, calibration, and validation checks.
+    All values reflect the state at <code>v1.0.0</code>.
+  </p>
+
+  <!-- METADATA -->
+  <div class="data-panel">
+    <h3>Project Metadata</h3>
+    <div class="meta-row"><span class="meta-key">Project</span><span class="meta-val">AJF — Agent-Judge-Framework</span></div>
+    <div class="meta-row"><span class="meta-key">Version</span><span class="meta-val">1.0.0</span></div>
+    <div class="meta-row"><span class="meta-key">Phase</span><span class="meta-val">Phase IV — Published (v1.0.0)</span></div>
+    <div class="meta-row"><span class="meta-key">Scope</span><span class="meta-val">Automated evaluation, tool-using agents</span></div>
+    <div class="meta-row"><span class="meta-key">Environment</span><span class="meta-val">Python 3.13, Groq API</span></div>
+    <div class="meta-row"><span class="meta-key">Hypotheses</span><span class="meta-val">5 (H1–H5)</span></div>
+    <div class="meta-row"><span class="meta-key">Agents</span><span class="meta-val">3 (Direct, RAG, Tool-Using)</span></div>
+    <div class="meta-row"><span class="meta-key">Judges</span><span class="meta-val">2 (Zero-Shot, Structured Evidence)</span></div>
+    <div class="meta-row"><span class="meta-key">Domain</span><span class="meta-val">Computer Science / AI</span></div>
+    <div class="meta-row" style="color: var(--amber);">
+      <span class="meta-key">⚠ Experimental Results</span>
+      <span class="meta-val">Published (Zenodo + OSF + Figshare)</span>
+    </div>
+  </div>
+
+  <!-- CORE SUMMARY -->
+  <div class="data-panel">
+    <h3>Core Status</h3>
+    <div class="status-big">
+      <div class="icon">✅</div>
+      <div class="text">
+        <strong>Phase IV Published:</strong> manuscript · 5 hypotheses · 3 agents · 2 judges · bias 93 · ECE 0.0528
+      </div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-item"><div class="stat-item-label">Hypotheses</div><div class="stat-item-value">5</div><div class="stat-item-sub">H1–H5 (all supported)</div></div>
+      <div class="stat-item"><div class="stat-item-label">Agents</div><div class="stat-item-value">3</div><div class="stat-item-sub">Direct · RAG · Tool</div></div>
+      <div class="stat-item"><div class="stat-item-label">Judges</div><div class="stat-item-value">2</div><div class="stat-item-sub">Zero-Shot · Evidence</div></div>
+      <div class="stat-item"><div class="stat-item-label">ECE</div><div class="stat-item-value">0.0528</div><div class="stat-item-sub">after Temperature Scaling</div></div>
+    </div>
+  </div>
+
+  <!-- HYPOTHESES -->
+  <div class="data-panel">
+    <h3>Hypotheses</h3>
+    <p class="desc">Five hypotheses tested. All supported (H3 and H5 partially).</p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>ID</th><th>Hypothesis</th><th>Result</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>H1</td><td>Evidence Grounding</td><td>Direct: 5–10 vs RAG/Tool: 50–95</td><td><span class="badge badge-ok">Supported</span></td></tr>
+          <tr><td>H2</td><td>Position Bias</td><td>Bias = 93 points</td><td><span class="badge badge-ok">Supported</span></td></tr>
+          <tr><td>H3</td><td>Judge Reliability</td><td>Evidence: 5 vs ZeroShot: 20</td><td><span class="badge badge-warn">Partially Supported</span></td></tr>
+          <tr><td>H4</td><td>Calibration</td><td>ECE = 0.0528 (after T=2.0)</td><td><span class="badge badge-ok">Supported</span></td></tr>
+          <tr><td>H5</td><td>Robustness</td><td>RAG: 0.00 (Evidence) vs 2.24 (ZeroShot)</td><td><span class="badge badge-warn">Partially Supported</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- EXPERIMENTAL RESULTS -->
+  <div class="data-panel">
+    <h3>Experimental Results</h3>
+    <p class="desc">Scores by agent and judge (T1: population, T2: GDP, T3: water).</p>
+    <div class="bar-chart">
+      <div class="bar-row"><span class="bar-label">Direct + Zero-Shot</span><div class="bar-track"><div class="bar-segment" style="width:15%;"></div></div><span class="bar-value">15</span></div>
+      <div class="bar-row"><span class="bar-label">Direct + Evidence</span><div class="bar-track"><div class="bar-segment" style="width:5%;"></div></div><span class="bar-value">5</span></div>
+      <div class="bar-row"><span class="bar-label">RAG + Zero-Shot</span><div class="bar-track"><div class="bar-segment" style="width:99%;"></div></div><span class="bar-value">99</span></div>
+      <div class="bar-row"><span class="bar-label">RAG + Evidence</span><div class="bar-track"><div class="bar-segment" style="width:95%;"></div></div><span class="bar-value">95</span></div>
+      <div class="bar-row"><span class="bar-label">Tool + Zero-Shot</span><div class="bar-track"><div class="bar-segment" style="width:95%;"></div></div><span class="bar-value">95</span></div>
+      <div class="bar-row"><span class="bar-label">Tool + Evidence</span><div class="bar-track"><div class="bar-segment" style="width:88%;"></div></div><span class="bar-value">88</span></div>
+    </div>
+  </div>
+
+  <!-- VALIDATION CHECKS -->
+  <div class="data-panel">
+    <h3>Validation Checks</h3>
+    <p class="desc">5 diagnostic checks executed. All pass at v1.0.0.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Check</th><th>Description</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Position Bias</td><td>|S_A_first − S_A_second| = 93</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>Calibration (before)</td><td>ECE = 0.3694</td><td><span class="badge badge-warn">WARN</span></td></tr>
+          <tr><td>Calibration (after)</td><td>ECE = 0.0528</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>Consistency (RAG)</td><td>StDev = 0.00 (Evidence) vs 2.24 (ZeroShot)</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>Causal claims</td><td>None (descriptive/comparative)</td><td><span class="badge badge-ok">PASS</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ROADMAP -->
+  <div class="data-panel">
+    <h3>Roadmap</h3>
+    <p class="desc">v1.0.0 is published. Subsequent versions are conditional.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Phase</th><th>Version</th><th>Status</th><th>Precondition</th></tr></thead>
+        <tbody>
+          <tr><td>Phase I — Prototype</td><td>1.0.0</td><td><span class="badge badge-ok">Complete</span></td><td>—</td></tr>
+          <tr><td>Phase II — Maintenance</td><td>1.0.1</td><td><span class="badge badge-warn">Not started</span></td><td>v1.0.0 published</td></tr>
+          <tr><td>Phase III — Extended</td><td>1.1.0</td><td><span class="badge badge-warn">Conditional</span></td><td>60 tasks benchmark</td></tr>
+          <tr><td>Phase IV — Confirmatory</td><td>2.0.0</td><td><span class="badge badge-warn">Deferred</span></td><td>Pre-registered design</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- DOCUMENTATION -->
+  <div class="data-panel">
+    <h3>Documentation</h3>
+    <p class="desc">The manuscript, code, and results are available in the repository and on Zenodo/OSF/Figshare.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Document</th><th>Location</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Manuscript (PDF)</td><td><code>PUBLICATION/Agent_Judge_Framework.pdf</code></td><td><span class="badge badge-ok">Complete</span></td></tr>
+          <tr><td>Python package</td><td><code>ajf/</code></td><td><span class="badge badge-ok">Complete</span></td></tr>
+          <tr><td>README</td><td><code>README.md</code></td><td><span class="badge badge-ok">Complete</span></td></tr>
+          <tr><td>CHANGELOG</td><td><code>CHANGELOG.md</code></td><td><span class="badge badge-ok">Complete</span></td></tr>
+          <tr><td>CITATION</td><td><code>CITATION.cff</code></td><td><span class="badge badge-ok">Complete</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">AJF</div>
+        <p>Agent-Judge-Framework — Automated Evaluation and Reliability Assessment of Tool-Using Autonomous Agents.</p>
+        <p>Experimental evaluation. All hypotheses supported. No causal claims.</p>
+        <div class="footer-meta">
+          Version 1.0.0 · November 2026<br/>
+          ORCID: <a href="https://orcid.org/0009-0003-8903-0029">0009-0003-8903-0029</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="reports.html">Reports</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Code Repositories</h4>
+        <ul>
+          <li><a href="https://github.com/gitdeeper15/ajf">GitHub (Primary)</a></li>
+          <li><a href="https://gitlab.com/gitdeeper15/ajf">GitLab</a></li>
+          <li><a href="https://codeberg.org/gitdeeper15/ajf">Codeberg</a></li>
+          <li><a href="https://bitbucket.org/gitdeeper15/ajf">Bitbucket</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://doi.org/10.5281/zenodo.23907823">Zenodo DOI</a></li>
+          <li><a href="https://doi.org/10.17605/OSF.IO/YPA5K">OSF Registration</a></li>
+          <li><a href="https://pypi.org/project/agent-judge-framework/">PyPI Package</a></li>
+          <li><a href="https://doi.org/10.6084/m9.figshare.34884414">Figshare Archive</a></li>
+          <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID Profile</a></li>
+          <li><a href="mailto:gitdeeper@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright © AJF 2026 | All rights reserved</p>
+      <div class="flinks">
+        <a href="https://github.com/gitdeeper15/ajf">GitHub</a>
+        <a href="https://gitlab.com/gitdeeper15/ajf">GitLab</a>
+        <a href="https://orcid.org/0009-0003-8903-0029">ORCID</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

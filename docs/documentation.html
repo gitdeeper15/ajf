@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentation — AJF</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .docs-layout { display: grid; grid-template-columns: 260px 1fr; gap: 2rem; max-width: 1300px; margin: 0 auto; padding: 2rem; }
+  .docs-sidebar { position: sticky; top: 88px; align-self: start; max-height: calc(100vh - 100px); overflow-y: auto; padding-right: 1rem; border-right: 1px solid var(--border); }
+  .docs-sidebar h3 { font-family: 'Syne', sans-serif; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 1rem; padding-left: 0.5rem; }
+  .docs-sidebar ul { list-style: none; padding: 0; margin: 0; }
+  .docs-sidebar li { margin: 0; }
+  .docs-sidebar a { display: block; padding: 0.45rem 0.7rem; font-size: 0.82rem; color: var(--muted); text-decoration: none; border-radius: 5px; transition: background 0.2s, color 0.2s; border-left: 2px solid transparent; }
+  .docs-sidebar a:hover { background: rgba(16,185,129,0.06); color: var(--text); }
+  .docs-sidebar a.active { background: rgba(16,185,129,0.1); color: var(--violet2); border-left-color: var(--violet2); }
+  .docs-content h1 { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3.5vw, 2.4rem); font-weight: 700; margin-bottom: 1rem; }
+  .docs-content h2 { font-family: 'Syne', sans-serif; font-size: 1.4rem; margin: 3rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--violet2); }
+  .docs-content h2:first-of-type { margin-top: 1rem; border-top: none; }
+  .docs-content h3 { font-family: 'Syne', sans-serif; font-size: 1.05rem; margin: 1.8rem 0 0.6rem; color: var(--text); }
+  .docs-content p { font-size: 0.9rem; color: var(--muted); line-height: 1.85; margin-bottom: 1rem; }
+  .docs-content ul, .docs-content ol { padding-left: 1.5rem; margin-bottom: 1rem; color: var(--muted); font-size: 0.88rem; line-height: 1.9; }
+  .docs-content li { margin-bottom: 0.35rem; }
+  .docs-content code { font-family: 'DM Mono', monospace; font-size: 0.82rem; background: rgba(16,185,129,0.1); padding: 0.12rem 0.4rem; border-radius: 3px; color: var(--blue2); }
+  .docs-content pre { background: rgba(0,0,0,0.5); border: 1px solid var(--border); border-radius: 8px; padding: 1.2rem; overflow-x: auto; font-family: 'DM Mono', monospace; font-size: 0.78rem; line-height: 1.75; color: var(--text); margin-bottom: 1.2rem; white-space: pre; }
+  .docs-content pre code { background: transparent; padding: 0; color: var(--text); font-size: inherit; }
+  .docs-content blockquote { border-left: 3px solid var(--violet2); padding: 0.7rem 1.2rem; margin: 1.5rem 0; background: rgba(16,185,129,0.05); border-radius: 0 8px 8px 0; color: var(--text); font-style: italic; font-size: 0.88rem; }
+  .docs-content table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.82rem; }
+  .docs-content th { background: var(--bg3); color: var(--text); padding: 0.6rem 0.9rem; text-align: left; font-family: 'Syne', sans-serif; font-size: 0.76rem; border: 1px solid var(--border); }
+  .docs-content td { padding: 0.55rem 0.9rem; border: 1px solid var(--border); color: var(--muted); font-family: 'DM Mono', monospace; font-size: 0.76rem; }
+  .docs-content td:first-child { color: var(--text); font-family: 'DM Sans', sans-serif; }
+  .callout { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.3); border-radius: 8px; padding: 1rem 1.2rem; margin: 1.2rem 0; font-size: 0.85rem; color: var(--amber); line-height: 1.7; }
+  .callout.blue { background: rgba(6,182,212,0.08); border-color: rgba(6,182,212,0.3); color: var(--blue2); }
+  .callout.violet { background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.3); color: var(--violet2); }
+  .callout.teal { background: rgba(45,212,191,0.08); border-color: rgba(45,212,191,0.3); color: var(--teal2); }
+  .key-value { display: grid; grid-template-columns: 180px 1fr; gap: 0.4rem 1rem; font-size: 0.85rem; margin: 1rem 0; }
+  .key-value .k { font-family: 'DM Mono', monospace; color: var(--muted); }
+  .key-value .v { color: var(--text); }
+  @media (max-width: 900px) {
+    .docs-layout { grid-template-columns: 1fr; }
+    .docs-sidebar { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1rem; }
+    .docs-sidebar ul { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .docs-sidebar li { flex: 0 0 auto; }
+    .docs-sidebar a { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
+    .key-value { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">AJF</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="reports.html">Reports</a></li>
+    <li><a href="documentation.html" class="active">Documentation</a></li>
+  </ul>
+  <a href="https://pypi.org/project/agent-judge-framework/" class="nav-cta">pip install agent-judge-framework</a>
+</nav>
+
+<main>
+<div class="docs-layout">
+
+<aside class="docs-sidebar">
+  <h3>Documentation</h3>
+  <ul id="toc">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#architecture">Architecture</a></li>
+    <li><a href="#agents">Agents</a></li>
+    <li><a href="#judges">Judges</a></li>
+    <li><a href="#reliability">Reliability</a></li>
+    <li><a href="#results">Experimental Results</a></li>
+    <li><a href="#reproducibility">Reproducibility</a></li>
+    <li><a href="#structure">Repository Structure</a></li>
+    <li><a href="#pipeline">Evaluation Pipeline</a></li>
+    <li><a href="#validation">Validation</a></li>
+    <li><a href="#limits">Scope &amp; Limits</a></li>
+    <li><a href="#citation">Citation</a></li>
+    <li><a href="#status">Status</a></li>
+  </ul>
+</aside>
+
+<article class="docs-content">
+
+<h1>AJF Documentation</h1>
+<p>
+  A complete reference for AJF — Agent-Judge-Framework:
+  the architecture, the agents, the judges, the reliability assessment,
+  the repository structure, the evaluation pipeline, and the validation checks.
+</p>
+
+<div class="callout violet">
+  <strong>Published research.</strong> AJF is at v1.0.0.
+  The manuscript, Python package, and experimental results are all published
+  (Zenodo, OSF, Figshare, PyPI). The evaluation is descriptive and comparative;
+  no causal claims are made.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="overview">Overview</h2>
+
+<p>
+  <strong>AJF (Agent-Judge-Framework)</strong> is a reliability-oriented framework
+  designed to evaluate tool-using autonomous agents while simultaneously assessing
+  the reliability of the evaluation process itself. It separates agent performance
+  from evaluator reliability across four interconnected layers.
+</p>
+
+<div class="key-value">
+  <span class="k">Project</span><span class="v">AJF — Agent-Judge-Framework</span>
+  <span class="k">Full title</span><span class="v">Automated Evaluation and Reliability Assessment of Tool-Using Autonomous Agents</span>
+  <span class="k">Version</span><span class="v">1.0.0</span>
+  <span class="k">Stage</span><span class="v">Published · Experimental evaluation</span>
+  <span class="k">License</span><span class="v">MIT (code) · CC-BY-4.0 (manuscript, figures, docs)</span>
+  <span class="k">Domain</span><span class="v">Computer Science / Artificial Intelligence</span>
+  <span class="k">DOI</span><span class="v">10.5281/zenodo.23907823</span>
+  <span class="k">OSF DOI</span><span class="v">10.17605/OSF.IO/YPA5K</span>
+</div>
+
+<blockquote>
+  "The ability to generate a modified program is separated from the ability
+  to establish its admissibility."
+</blockquote>
+
+<!-- ============================================================ -->
+<h2 id="architecture">Architecture</h2>
+
+<p>
+  The AJF architecture contains four interconnected layers:
+</p>
+
+<pre><code>Layer 1: Knowledge & Evidence Base
+        ↓
+Layer 2: Agent Execution (3 configurations)
+        ↓
+Layer 3: Independent Judge (2 models × 2 strategies)
+        ↓
+Layer 4: Reliability Assessment (Bias, Calibration, Agreement)</code></pre>
+
+<h3>Layer 1 — Knowledge & Evidence Base</h3>
+<p>Reference documents, structured datasets, verified API responses, evidence records, ground-truth annotations.</p>
+
+<h3>Layer 2 — Agent Execution</h3>
+<p>Three configurations:</p>
+<ul>
+  <li><strong>Agent A — Direct Answer:</strong> Model-knowledge only, no external retrieval.</li>
+  <li><strong>Agent B — RAG-Based:</strong> Retrieves from a knowledge base before responding.</li>
+  <li><strong>Agent C — Tool-Using:</strong> Calls APIs, executes code, retrieves from external sources.</li>
+</ul>
+
+<h3>Layer 3 — Independent Judge</h3>
+<p>Two LLM judge models from independent families, evaluated under two strategies:</p>
+<ul>
+  <li><strong>Strategy A — Zero-Shot Judge:</strong> Standard evaluation without mandatory evidence verification.</li>
+  <li><strong>Strategy B — Structured Evidence Judge:</strong> Requires claim identification, evidence location, correspondence verification, and confidence estimation.</li>
+</ul>
+
+<h3>Layer 4 — Reliability Assessment</h3>
+<p>Human-Judge Agreement, Judge Consistency, Position Bias Detection, Verbosity Bias Detection, Evidence-Related Bias Detection, Confidence Calibration, Score Stability.</p>
+
+<!-- ============================================================ -->
+<h2 id="agents">Agents (3 Configurations)</h2>
+
+<table>
+  <thead><tr><th>Agent</th><th>Description</th><th>Tool Access</th></tr></thead>
+  <tbody>
+    <tr><td>Direct</td><td>Model-knowledge only</td><td>None</td></tr>
+    <tr><td>RAG</td><td>Retrieves from local knowledge base</td><td>Knowledge base</td></tr>
+    <tr><td>Tool-Using</td><td>Calls external APIs</td><td>World Bank API</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="judges">Judges (2 Strategies)</h2>
+
+<table>
+  <thead><tr><th>Judge</th><th>Description</th><th>Evidence Verification</th></tr></thead>
+  <tbody>
+    <tr><td>Zero-Shot</td><td>Standard evaluation</td><td>None (not_checked)</td></tr>
+    <tr><td>Structured Evidence</td><td>Claim identification + evidence verification</td><td>Mandatory</td></tr>
+  </tbody>
+</table>
+
+<div class="callout blue">
+  <strong>Model:</strong> Both judges use Groq API (model: <code>openai/gpt-oss-120b</code>).
+  Temperature = 0.0. Response format = JSON.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="reliability">Reliability Assessment</h2>
+
+<p>The reliability layer measures four dimensions:</p>
+
+<table>
+  <thead><tr><th>Dimension</th><th>Metric</th><th>Formula</th></tr></thead>
+  <tbody>
+    <tr><td>Position Bias</td><td>B_position</td><td>|S_A_first − S_A_second|</td></tr>
+    <tr><td>Calibration</td><td>ECE</td><td>Σ (|S_b| / N) × |acc(S_b) − conf(S_b)|</td></tr>
+    <tr><td>Consistency</td><td>StDev</td><td>sqrt( Σ (x_i − mean)² / (n − 1) )</td></tr>
+    <tr><td>Temperature Scaling</td><td>conf_calibrated</td><td>conf_raw / T (T = 2.0)</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="results">Experimental Results</h2>
+
+<p>Five hypotheses tested. All supported (H3 and H5 partially).</p>
+
+<table>
+  <thead><tr><th>ID</th><th>Hypothesis</th><th>Result</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>H1</td><td>Evidence Grounding</td><td>Direct: 5–10 vs RAG/Tool: 50–95</td><td>✅ Supported</td></tr>
+    <tr><td>H2</td><td>Position Bias</td><td>Bias = 93 points</td><td>✅ Supported</td></tr>
+    <tr><td>H3</td><td>Judge Reliability</td><td>Evidence: 5 vs ZeroShot: 20</td><td>✅ Partially Supported</td></tr>
+    <tr><td>H4</td><td>Calibration</td><td>ECE = 0.0528 (after T=2.0)</td><td>✅ Supported</td></tr>
+    <tr><td>H5</td><td>Robustness</td><td>RAG: 0.00 (Evidence) vs 2.24 (ZeroShot)</td><td>✅ Partially Supported</td></tr>
+  </tbody>
+</table>
+
+<h3>Key Numbers</h3>
+<ul>
+  <li><strong>Position Bias:</strong> 93 points (severe).</li>
+  <li><strong>Calibration (before):</strong> ECE = 0.3694.</li>
+  <li><strong>Calibration (after):</strong> ECE = 0.0528.</li>
+  <li><strong>Consistency (RAG):</strong> StDev = 0.00 (Evidence) vs 2.24 (ZeroShot).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="reproducibility">Reproducibility</h2>
+
+<p>To reproduce the evaluation:</p>
+
+<pre><code># 1. Install the package
+pip install agent-judge-framework
+
+# 2. Set the Groq API key
+export GROQ_API_KEY="gsk_..."
+
+# 3. Run the experiments
+python examples/run_calibration.py
+python examples/run_consistency.py
+python examples/run_bias.py
+python examples/run_calibration_fix.py</code></pre>
+
+<p>
+  The full manuscript, all code, and the experimental results are
+  available in the repository and on Zenodo/OSF/Figshare.
+</p>
+
+<!-- ============================================================ -->
+<h2 id="structure">Repository Structure</h2>
+
+<pre><code>AJF/
+├── README.md
+├── AUTHORS.md
+├── CHANGELOG.md
+├── CITATION.cff
+├── CONTRIBUTING.md
+├── LICENSE
+├── MANIFEST.in
+├── VERSION
+├── pyproject.toml
+├── requirements.txt
+├── setup.py
+├── setup.cfg
+├── upload_ajf.py
+│
+├── ajf/                      # Python package
+│   ├── core/
+│   ├── agents/
+│   ├── judges/
+│   ├── evidence/
+│   ├── reliability/
+│   ├── human_eval/
+│   ├── statistics/
+│   └── benchmark/
+│
+├── DATA/
+│   └── knowledge_base.json
+│
+├── ANALYSIS/
+├── PUBLICATION/
+│   ├── Agent_Judge_Framework.pdf
+│   ├── figures/
+│   └── Netlify/
+│       └── public/
+│
+├── REPORTS/
+├── EXTERNAL_REVIEW/
+├── docs/
+├── examples/
+│   ├── run_experiment.py
+│   ├── run_consistency.py
+│   ├── run_bias.py
+│   └── run_calibration.py
+└── tests/</code></pre>
+
+<!-- ============================================================ -->
+<h2 id="pipeline">Evaluation Pipeline</h2>
+
+<p>
+  The Python package <code>agent-judge-framework</code> includes the full
+  evaluation pipeline. Six stages:
+</p>
+
+<pre><code>1. Task Definition    →  Benchmark task (T1, T2, T3)
+2. Agent Execution    →  Direct / RAG / Tool-Using
+3. Output Logging     →  response, tool_calls, evidence
+4. Judge Evaluation   →  Zero-Shot / Evidence Judge
+5. Reliability        →  Bias, Calibration, Consistency
+6. Reporting          →  JSON results + README</code></pre>
+
+<p>The package includes:</p>
+<ul>
+  <li><code>ajf/agents/</code> — three agent configurations</li>
+  <li><code>ajf/judges/</code> — two judge strategies (Groq API)</li>
+  <li><code>ajf/reliability/</code> — bias, calibration, consistency</li>
+  <li><code>examples/</code> — reproducible experiment scripts</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="validation">Validation</h2>
+
+<p>Five validation checks are executed at v1.0.0. All pass.</p>
+
+<table>
+  <thead><tr><th>Check</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Position Bias</td><td>|S_A_first − S_A_second| = 93</td></tr>
+    <tr><td>Calibration (before)</td><td>ECE = 0.3694</td></tr>
+    <tr><td>Calibration (after)</td><td>ECE = 0.0528</td></tr>
+    <tr><td>Consistency (RAG)</td><td>StDev = 0.00 (Evidence) vs 2.24 (ZeroShot)</td></tr>
+    <tr><td>Causal claims</td><td>None (descriptive/comparative)</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="limits">Scope &amp; Limits</h2>
+
+<h3>What AJF supports</h3>
+<ul>
+  <li>Tool-using agent evaluation (Direct, RAG, Tool-Using).</li>
+  <li>Two judge strategies (Zero-Shot, Structured Evidence).</li>
+  <li>Position bias measurement (reversed order).</li>
+  <li>Confidence calibration (ECE, Temperature Scaling).</li>
+  <li>Consistency analysis (5 repetitions).</li>
+  <li>Open manuscript (CC-BY-4.0) and open code (MIT).</li>
+</ul>
+
+<h3>What AJF does not support</h3>
+<ul>
+  <li>Human expert evaluation (deferred).</li>
+  <li>Multi-judge consensus (deferred).</li>
+  <li>60-task benchmark (planned for future work).</li>
+  <li>Cross-domain generalization.</li>
+  <li>Causal inference (descriptive only).</li>
+</ul>
+
+<div class="callout blue">
+  <strong>Design philosophy.</strong> AJF is a research project, not a
+  predictive model or a policy tool. Its purpose is to evaluate agents
+  reliably and to detect judge bias, not to make forecasts.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="citation">Citation</h2>
+
+<h3>Zenodo Archive</h3>
+<pre><code>@software{baladi2026ajf_zenodo,
+  author       = {Baladi, Samir},
+  title        = {{Agent-Judge-Framework}: A Reliability-Oriented Framework
+                  for Automated Evaluation of Tool-Using Autonomous Agents},
+  year         = {2026},
+  publisher    = {Zenodo},
+  version      = {1.0.0},
+  doi          = {10.5281/zenodo.23907823},
+  url          = {https://doi.org/10.5281/zenodo.23907823},
+  note         = {Ronin Institute / Rite of Renaissance}
+}</code></pre>
+
+<h3>APA (inline)</h3>
+<blockquote>
+  Baladi, S. (2026). <em>Agent-Judge-Framework: A reliability-oriented framework
+  for automated evaluation of tool-using autonomous agents</em>
+  (Version 1.0.0). Zenodo.
+  https://doi.org/10.5281/zenodo.23907823
+</blockquote>
+
+<!-- ============================================================ -->
+<h2 id="status">Status</h2>
+
+<table>
+  <thead><tr><th>Component</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>Manuscript</td><td>Published (Zenodo · OSF · Figshare)</td></tr>
+    <tr><td>Python package</td><td>Published (PyPI: <code>agent-judge-framework</code>)</td></tr>
+    <tr><td>Website</td><td>Published (Netlify)</td></tr>
+    <tr><td>Agents</td><td>3 (Direct, RAG, Tool-Using)</td></tr>
+    <tr><td>Judges</td><td>2 (Zero-Shot, Structured Evidence)</td></tr>
+    <tr><td>Hypotheses</td><td>5 (H1–H5, all supported)</td></tr>
+    <tr><td>Position bias</td><td>93 points (severe)</td></tr>
+    <tr><td>Calibration</td><td>ECE = 0.0528 (after Temperature Scaling)</td></tr>
+    <tr><td>Causal claims</td><td>None (descriptive only)</td></tr>
+  </tbody>
+</table>
+
+<div class="callout violet" style="margin-top: 2rem;">
+  <strong>Version 1.0.0 published.</strong> The evaluation is descriptive and
+  comparative. No causal claims are made. All relationships are reported
+  as associations, not as causal effects.
+</div>
+
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">AJF</div>
+        <p>Agent-Judge-Framework — Automated Evaluation and Reliability Assessment of Tool-Using Autonomous Agents.</p>
+        <p>Experimental evaluation. All hypotheses supported. No causal claims.</p>
+        <div class="footer-meta">
+          Version 1.0.0 · November 2026<br/>
+          ORCID: <a href="https://orcid.org/0009-0003-8903-0029">0009-0003-8903-0029</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="reports.html">Reports</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Code Repositories</h4>
+        <ul>
+          <li><a href="https://github.com/gitdeeper15/ajf">GitHub (Primary)</a></li>
+          <li><a href="https://gitlab.com/gitdeeper15/ajf">GitLab</a></li>
+          <li><a href="https://codeberg.org/gitdeeper15/ajf">Codeberg</a></li>
+          <li><a href="https://bitbucket.org/gitdeeper15/ajf">Bitbucket</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://doi.org/10.5281/zenodo.23907823">Zenodo DOI</a></li>
+          <li><a href="https://doi.org/10.17605/OSF.IO/YPA5K">OSF Registration</a></li>
+          <li><a href="https://pypi.org/project/agent-judge-framework/">PyPI Package</a></li>
+          <li><a href="https://doi.org/10.6084/m9.figshare.34884414">Figshare Archive</a></li>
+          <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID Profile</a></li>
+          <li><a href="mailto:gitdeeper@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright © AJF 2026 | All rights reserved</p>
+      <div class="flinks">
+        <a href="https://github.com/gitdeeper15/ajf">GitHub</a>
+        <a href="https://gitlab.com/gitdeeper15/ajf">GitLab</a>
+        <a href="https://orcid.org/0009-0003-8903-0029">ORCID</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const sections = document.querySelectorAll('h2[id]');
+  const links = document.querySelectorAll('.docs-sidebar a');
+  function highlight() {
+    let current = '';
+    sections.forEach(section => {
+      const top = section.getBoundingClientRect().top;
+      if (top < 150) current = section.id;
+    });
+    links.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) {
+        link.classList.add('active');
+      }
+    });
+  }
+  window.addEventListener('scroll', highlight);
+  highlight();
+});
+</script>
+
+</body>
+</html>

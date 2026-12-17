@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AJF — Agent-Judge-Framework</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">AJF</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="reports.html">Reports</a></li>
+    <li><a href="documentation.html">Documentation</a></li>
+  </ul>
+  <a href="https://pypi.org/project/agent-judge-framework/" class="nav-cta">pip install agent-judge-framework</a>
+</nav>
+
+<main>
+
+<section class="hero">
+  <div class="hero-badge">
+    <span></span>
+    AJF · v1.0.0 · Experimental Evaluation
+  </div>
+  <h1><span class="c-b">Agent</span><span class="c-t">Judge</span></h1>
+  <p class="hero-sub">
+    Agent-Judge-Framework<br/>
+    Automated Evaluation and Reliability Assessment of Tool-Using Autonomous Agents
+  </p>
+  <div class="hero-quote">
+    "Reliability-Oriented Framework · LLM-as-a-Judge · Bias Detection · Evidence Grounding · Calibration"
+  </div>
+  <div class="hero-actions">
+    <a href="dashboard.html" class="btn-primary">View Dashboard →</a>
+    <a href="documentation.html" class="btn-ghost">Documentation</a>
+    <a href="https://doi.org/10.5281/zenodo.23907823" class="btn-ghost">Read Paper (DOI)</a>
+  </div>
+</section>
+
+<div class="stats-row">
+  <div class="stat"><div class="stat-n">4</div><div class="stat-l">Layers</div></div>
+  <div class="stat"><div class="stat-n">3</div><div class="stat-l">Agent Configs</div></div>
+  <div class="stat"><div class="stat-n">2</div><div class="stat-l">Judge Models</div></div>
+  <div class="stat"><div class="stat-n">5</div><div class="stat-l">Hypotheses</div></div>
+  <div class="stat"><div class="stat-n">93</div><div class="stat-l">Position Bias</div></div>
+  <div class="stat"><div class="stat-n">0.0528</div><div class="stat-l">Calibration ECE</div></div>
+</div>
+
+<section class="section">
+  <div class="section-label">The Problem</div>
+  <h2 class="section-title">Evaluating Agents is Not Enough</h2>
+  <p class="section-desc">
+    Evaluating an agent solely through its final textual response may fail to capture important dimensions of its actual performance, including tool execution reliability, evidence validity, and consistency. LLM-as-a-Judge offers scalability, but is limited by position bias, verbosity bias, self-enhancement bias, and imperfect human agreement.
+  </p>
+  <div class="card-grid">
+    <div class="card">
+      <div style="font-family:'DM Mono',monospace; font-size:0.72rem; color:var(--violet2); margin-bottom:0.5rem;">INCONSISTENT STANDARDS</div>
+      <h3>No Standard</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:0.5rem;">
+        Existing methods rely on human evaluation (costly, slow) or LLM-as-a-Judge (fast but biased).
+      </p>
+    </div>
+    <div class="card">
+      <div style="font-family:'DM Mono',monospace; font-size:0.72rem; color:var(--blue2); margin-bottom:0.5rem;">LIMITED OBSERVABILITY</div>
+      <h3>No Reliability</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:0.5rem;">
+        An agent's score cannot be interpreted as a reliable measurement of its actual performance.
+      </p>
+    </div>
+    <div class="card">
+      <div style="font-family:'DM Mono',monospace; font-size:0.72rem; color:var(--teal2); margin-bottom:0.5rem;">TRUST DEFICIT</div>
+      <h3>No Verification</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:0.5rem;">
+        Judges may accept citations that appear convincing but do not support the associated claims.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">Architecture</div>
+  <h2 class="section-title">Four Interconnected Layers</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3>Layer 1 — Knowledge</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:0.5rem;">
+        Reference documents, structured datasets, ground-truth annotations.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Layer 2 — Agent Execution</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:0.5rem;">
+        Three configurations: Direct, RAG, Tool-Using.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Layer 3 — Independent Judge</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:0.5rem;">
+        Two strategies: Zero-Shot, Structured Evidence.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Layer 4 — Reliability</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:0.5rem;">
+        Bias, Calibration, Agreement.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">Experimental Results</div>
+  <h2 class="section-title">All Hypotheses Supported</h2>
+  <div class="status-box">
+    <div class="status-row">
+      <span class="status-key">H1 (Evidence Grounding)</span>
+      <span class="badge badge-ok">Supported</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">H2 (Position Bias) — 93 points</span>
+      <span class="badge badge-ok">Supported</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">H3 (Judge Reliability)</span>
+      <span class="badge badge-ok">Partially Supported</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">H4 (Calibration) — ECE = 0.0528</span>
+      <span class="badge badge-ok">Supported</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">H5 (Robustness)</span>
+      <span class="badge badge-ok">Partially Supported</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Causal Claims</span>
+      <span class="badge badge-warn">None (Descriptive)</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="text-align:center;">
+  <div class="section-label">Explore</div>
+  <h2 class="section-title">View the Full Analysis</h2>
+  <p class="section-desc" style="margin-left:auto; margin-right:auto;">
+    Live dashboard, detailed documentation, and the full manuscript.
+  </p>
+  <a href="dashboard.html" class="btn-primary" style="font-size:1rem; padding:0.9rem 2.5rem;">
+    Open Dashboard →
+  </a>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">AJF</div>
+        <p>Agent-Judge-Framework — Automated Evaluation and Reliability Assessment of Tool-Using Autonomous Agents.</p>
+        <p>Experimental evaluation. All hypotheses supported. No causal claims.</p>
+        <div class="footer-meta">
+          Version 1.0.0 · November 2026<br/>
+          ORCID: <a href="https://orcid.org/0009-0003-8903-0029">0009-0003-8903-0029</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="reports.html">Reports</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Code Repositories</h4>
+        <ul>
+          <li><a href="https://github.com/gitdeeper15/ajf">GitHub (Primary)</a></li>
+          <li><a href="https://gitlab.com/gitdeeper15/ajf">GitLab</a></li>
+          <li><a href="https://codeberg.org/gitdeeper15/ajf">Codeberg</a></li>
+          <li><a href="https://bitbucket.org/gitdeeper15/ajf">Bitbucket</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://doi.org/10.5281/zenodo.23907823">Zenodo DOI</a></li>
+          <li><a href="https://doi.org/10.17605/OSF.IO/YPA5K">OSF Registration</a></li>
+          <li><a href="https://pypi.org/project/agent-judge-framework/">PyPI Package</a></li>
+          <li><a href="https://doi.org/10.6084/m9.figshare.34884414">Figshare Archive</a></li>
+          <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID Profile</a></li>
+          <li><a href="mailto:gitdeeper@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright © AJF 2026 | All rights reserved</p>
+      <div class="flinks">
+        <a href="https://github.com/gitdeeper15/ajf">GitHub</a>
+        <a href="https://gitlab.com/gitdeeper15/ajf">GitLab</a>
+        <a href="https://orcid.org/0009-0003-8903-0029">ORCID</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
